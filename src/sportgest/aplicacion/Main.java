@@ -3,68 +3,46 @@ package sportgest.aplicacion;
 import sportgest.modelo.Instalacion;
 
 /**
- * Clase principal de pruebas para verificar la Fase 2 de SportGest.
  *
  * @author CarlosPaniM
  */
 public class Main {
 
-    //FASE 1. Instaciacion de las instalaciones
     /**
      * Punto de entrada principal a la aplicación.
      *
      * @param args Argumentos de la línea de comandos.
      */
     public static void main(String[] args) {
-
-        // Instanciación y asignación mediante SETTERS (Fase 3)
-        Instalacion pistaPadel = new Instalacion();
-        pistaPadel.setNombre("Pista de Padel 1");
-        pistaPadel.setTipo("Padel");
-        pistaPadel.setPrecioHora(12.0);
-        pistaPadel.setDisponible(true);
-
-        //segunda instancia TENIS
-        Instalacion pistaTenis = new Instalacion();
-        pistaTenis.setNombre("Pista de Tenis 1");
-        pistaTenis.setTipo("Tenis");
-        pistaTenis.setPrecioHora(15.0);
-        pistaTenis.setDisponible(true);
-
-        //Tercera Instancia FUTBOL
-        Instalacion pistaFutbol = new Instalacion();
-        pistaFutbol.setNombre("Pista de Futbol 1");
-        pistaFutbol.setTipo("Futbol");
-        pistaFutbol.setPrecioHora(25.0);
-        pistaFutbol.setDisponible(true);
-
-        // Prueba del metodo  mostrarInformacion()
-        System.out.println("--- Informacion de las instalaciones ---");
-        pistaPadel.mostrarInformacion();
-        pistaTenis.mostrarInformacion();
-        pistaFutbol.mostrarInformacion();
-
-        // Prueba del metodo calcularPrecio(int horas) En la FASE 3 con el GET
-        System.out.println("\n--- Calculo de precios de alquiler ---");
-        int horasReserva = 2;
-        double precioTotal = pistaPadel.calcularPrecio(horasReserva);
-        System.out.println("Precio de alquilar " + pistaPadel.getNombre() + " durante "
-                + horasReserva + " horas: " + precioTotal + " euros");
-
-        // Prueba del método cambiarDisponibilidad. Con getNombre() en la FASE 3
-        System.out.println("\n--- Modificacion de disponibilidad ---");
-        System.out.println("Cambiando disponibilidad de " + pistaTenis.getNombre() + " a no disponible ");
-        pistaTenis.cambiarDisponibilidad(false);
-        pistaTenis.mostrarInformacion();
+        System.out.println("=== FASE 4: CONSTRUCTORES Y CONSTRUCTOR DE COPIA ===");
         
-        //validacion del precio negativo
-        System.out.println("\n---VALIDACION DE PRECIO NEGATIVO ---");
-        System.out.println("Precio actual de " + pistaPadel.getNombre() + ": " + pistaPadel.getPrecioHora() + " euros");
-        System.out.println("Intentando asignar precio de -15.0 euros..");
-        pistaPadel.setPrecioHora(-15.0); // Imprime el error por consola y mantiene los 12.0 €
-        System.out.println("Precio tras el intento: " + pistaPadel.getPrecioHora() + " euros");
+        // 1. Instanciación con el constructor de 3 parámetros (disponible = true por defecto)
+        Instalacion padel1 = new Instalacion("Pista 1", "Padel", 12.0);
+        // 2. Instanciación con el constructor completo de 4 parámetros
+        Instalacion tenis1 = new Instalacion("Pista de Tenis 1", "Tenis", 15.0, true);
+        // 3. Instanciación mediante el CONSTRUCTOR DE COPIA
+        Instalacion padel2 = new Instalacion(padel1);
         
-
+        // 4. Mostrar estado inicial (Original vs Copia)
+        System.out.println("\n--- Datos iniciales (Original vs Copia) ---");
+        System.out.print("padel1 (Original): ");
+        padel1.mostrarInformacion();
+        
+        System.out.print("padel2 (Copia): ");
+        padel2.mostrarInformacion();
+        
+        // 5. COMPROBACION DE INDEPENDENCIA EN MEMORIA
+        System.out.println("\n--- Modificando solo la copia (padel2) ---");
+        padel2.setNombre("Pista 1 Renombrada");
+        padel2.setPrecioHora(18.0);
+        padel2.setPrecioHora(18.0);
+        
+        System.out.println("Verificando que padel1 NO se ha visto afectada:");
+        System.out.print("padel1 (Original intacta): ");
+        padel1.mostrarInformacion();
+        System.out.print("padel2 (Copia modificada): ");
+        padel2.mostrarInformacion();
+        
         // Prueba del método estático getNumeroInstalaciones() y la constante IVA
         System.out.println("\n--- Datos del centro ---");
         System.out.println("Total de instalaciones creadas: " + Instalacion.getNumeroInstalaciones());
