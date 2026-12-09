@@ -40,7 +40,7 @@ public class Instalacion {
         System.out.println("Instalacion: "
                 + nombre + "- Tipo: "
                 + tipo + "Precio/hora: "
-                + precioHora + "Disponible: " + disponible);
+                + precioHora + " Disponible: " + disponible);
     }
 
     /** 
