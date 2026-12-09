@@ -25,7 +25,7 @@ public class Main {
         Instalacion pistaFutbol = new Instalacion();
         pistaFutbol.nombre = "Pista de Futbol 1 -> ";
         pistaFutbol.tipo = "Futbol, ";
-        pistaTenis.precioHora = 25d;
+        pistaFutbol.precioHora = 25d;
         pistaFutbol.disponibilidad = true;
         
         //mostrar los datos de las tres instalciones
