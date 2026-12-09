@@ -11,17 +11,54 @@ public class Instalacion {
     public static final double IVA = 0.21;
     // Atributos estáticos
     private static int numeroInstalaciones = 0;
-    // Atributos de instancia (en la Fase 2 se mantienen públicos)
-    public String nombre;
-    public String tipo;
-    public double precioHora;
-    public boolean disponible;
+    // Atributos de instancia (en la Fase 3 se cambian a privados)
+    private String nombre;
+    private String tipo;
+    private double precioHora;
+    private boolean disponible;
 
     /**
      * Constructor por defecto para incrementar el contador al crear cada objeto
      */
     public Instalacion() {
         numeroInstalaciones++;
+    }
+    
+    // Metodos GETTER y SETTER (FASE 3)
+    public String getNombre() {
+        return nombre;
+    }
+
+    public void setNombre(String nombre) {
+        this.nombre = nombre;
+    }
+
+    public String getTipo() {
+        return tipo;
+    }
+
+    public void setTipo(String tipo) {
+        this.tipo = tipo;
+    }
+
+    public double getPrecioHora() {
+        return precioHora;
+    }
+
+    public void setPrecioHora(double precioHora) {
+        if(precioHora >= 0) {
+            this.precioHora = precioHora;
+        }else{
+            System.out.println("Error: El precio no puede ser negativo (" + precioHora + " €)");
+        }
+    }
+
+    public boolean isDisponible() {
+        return disponible;
+    }
+
+    public void setDisponible(boolean disponible) {
+        this.disponible = disponible;
     }
 
     /**
@@ -33,9 +70,9 @@ public class Instalacion {
         return numeroInstalaciones;
     }
 
-/**
- * Muestra por consola los datos detallados de la instalación. 
- */
+    /**
+    * Muestra por consola los datos detallados de la instalación. 
+    */
     public void mostrarInformacion() {
         System.out.println("Instalacion: "
                 + nombre + "- Tipo: "

@@ -15,49 +15,56 @@ public class Main {
      *
      * @param args Argumentos de la línea de comandos.
      */
-
     public static void main(String[] args) {
 
-        // primera instanciacion PADEL 
+        // Instanciación y asignación mediante SETTERS (Fase 3)
         Instalacion pistaPadel = new Instalacion();
-        pistaPadel.nombre = "Pista de Padel 1 ";
-        pistaPadel.tipo = "Padel. ";
-        pistaPadel.precioHora = 12d;
-        pistaPadel.disponible = true;
+        pistaPadel.setNombre("Pista de Padel 1");
+        pistaPadel.setTipo("Padel");
+        pistaPadel.setPrecioHora(12.0);
+        pistaPadel.setDisponible(true);
 
         //segunda instancia TENIS
         Instalacion pistaTenis = new Instalacion();
-        pistaTenis.nombre = "Pista de Tenis 1 ";
-        pistaTenis.tipo = "Tenis. ";
-        pistaTenis.precioHora = 15d;
-        pistaTenis.disponible = true;
+        pistaTenis.setNombre("Pista de Tenis 1");
+        pistaTenis.setTipo("Tenis");
+        pistaTenis.setPrecioHora(15.0);
+        pistaTenis.setDisponible(true);
 
         //Tercera Instancia FUTBOL
         Instalacion pistaFutbol = new Instalacion();
-        pistaFutbol.nombre = "Pista de Futbol 1 ";
-        pistaFutbol.tipo = "Futbol. ";
-        pistaFutbol.precioHora = 25d;
-        pistaFutbol.disponible = true;
-        
+        pistaFutbol.setNombre("Pista de Futbol 1");
+        pistaFutbol.setTipo("Futbol");
+        pistaFutbol.setPrecioHora(25.0);
+        pistaFutbol.setDisponible(true);
+
         // Prueba del metodo  mostrarInformacion()
         System.out.println("--- Informacion de las instalaciones ---");
         pistaPadel.mostrarInformacion();
         pistaTenis.mostrarInformacion();
         pistaFutbol.mostrarInformacion();
-        
-        // Prueba del metodo calcularPrecio(int horas)
+
+        // Prueba del metodo calcularPrecio(int horas) En la FASE 3 con el GET
         System.out.println("\n--- Calculo de precios de alquiler ---");
         int horasReserva = 2;
         double precioTotal = pistaPadel.calcularPrecio(horasReserva);
-        System.out.println("Precio de alquilar " + pistaPadel.nombre + " durante "
+        System.out.println("Precio de alquilar " + pistaPadel.getNombre() + " durante "
                 + horasReserva + " horas: " + precioTotal + " euros");
-        
-        // Prueba del método cambiarDisponibilidad(boolean disponible)
+
+        // Prueba del método cambiarDisponibilidad. Con getNombre() en la FASE 3
         System.out.println("\n--- Modificacion de disponibilidad ---");
-        System.out.println("Cambiando disponibilidad de " + pistaTenis.nombre + " a no disponible ");
+        System.out.println("Cambiando disponibilidad de " + pistaTenis.getNombre() + " a no disponible ");
         pistaTenis.cambiarDisponibilidad(false);
         pistaTenis.mostrarInformacion();
         
+        //validacion del precio negativo
+        System.out.println("\n---VALIDACION DE PRECIO NEGATIVO ---");
+        System.out.println("Precio actual de " + pistaPadel.getNombre() + ": " + pistaPadel.getPrecioHora() + " euros");
+        System.out.println("Intentando asignar precio de -15.0 euros..");
+        pistaPadel.setPrecioHora(-15.0); // Imprime el error por consola y mantiene los 12.0 €
+        System.out.println("Precio tras el intento: " + pistaPadel.getPrecioHora() + " euros");
+        
+
         // Prueba del método estático getNumeroInstalaciones() y la constante IVA
         System.out.println("\n--- Datos del centro ---");
         System.out.println("Total de instalaciones creadas: " + Instalacion.getNumeroInstalaciones());
