@@ -1,7 +1,10 @@
 package sportgest.modelo;
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.time.LocalTime;
+import java.time.format.DateTimeFormatter;
+import java.time.temporal.ChronoUnit;
 
 /**
  * REpresenta una reserva realizada sobre la instalación deportiva. Muestra la
@@ -60,50 +63,110 @@ public class Reserva {
     }
 
     //  MÉTODOS GETTER Y SETTER
+    /**
+     * Obtiene el código de la reserva.
+     *
+     * @return Identificador de la reserva.
+     */
     public String getCodigo() {
         return codigo;
     }
 
+    /**
+     * Modifica el código de la reserva.
+     *
+     * @param codigo Nuevo código.
+     */
     public void setCodigo(String codigo) {
         this.codigo = codigo;
     }
 
+    /**
+     * Obtiene el nombre del cliente.
+     *
+     * @return Nombre del cliente.
+     */
     public String getNombreCliente() {
         return nombreCliente;
     }
 
+    /**
+     * Modifica el nombre del cliente.
+     *
+     * @param nombreCliente Nuevo nombre.
+     */
     public void setNombreCliente(String nombreCliente) {
         this.nombreCliente = nombreCliente;
     }
 
+    /**
+     * Obtiene la instalación asignada.
+     *
+     * @return Objeto Instalacion.
+     */
     public Instalacion getInstalacion() {
         return instalacion;
     }
 
+    /**
+     * Asigna una instalación deportiva a la reserva.
+     *
+     * @param instalacion Objeto Instalacion.
+     */
     public void setInstalacion(Instalacion instalacion) {
         this.instalacion = instalacion;
     }
 
+    /**
+     * Obtiene la fecha de la reserva.
+     *
+     * @return Objeto LocalDate.
+     */
     public LocalDate getFecha() {
         return fecha;
     }
 
+    /**
+     * Establece la fecha de la reserva.
+     *
+     * @param fecha Objeto LocalDate.
+     */
     public void setFecha(LocalDate fecha) {
         this.fecha = fecha;
     }
 
+    /**
+     * Obtiene la hora de inicio.
+     *
+     * @return Objeto LocalTime.
+     */
     public LocalTime getHoraInicio() {
         return horaInicio;
     }
 
+    /**
+     * Establece la hora de inicio.
+     *
+     * @param horaInicio Objeto LocalTime.
+     */
     public void setHoraInicio(LocalTime horaInicio) {
         this.horaInicio = horaInicio;
     }
 
+    /**
+     * Obtiene la duración en horas.
+     *
+     * @return Número de horas.
+     */
     public int getDuracion() {
         return duracion;
     }
 
+    /**
+     * Modifica la duración de la reserva.
+     *
+     * @param duracion Horas contratadas.
+     */
     public void setDuracion(int duracion) {
         this.duracion = duracion;
     }
@@ -183,19 +246,102 @@ public class Reserva {
      * @return Cadena de texto con el informe completo de la reserva.
      */
     public String generarDescripcion() {
-        StringBuilder sb = new StringBuilder();
+        StringBuilder sb = new StringBuilder();// Instancia StringBuilder para concatenar texto de forma óptima
 
         String nombreInst = (instalacion != null) ? instalacion.getNombre() : "Sin asignar";
         String tipoInst = (instalacion != null) ? " (" + instalacion.getTipo() + ")" : "";
 
-        sb.append("RESERVA ").append(codigo).append("\n");
+        sb.append("RESERVA ").append(codigo).append("\n"); // append() añade fragmentos de texto al búfer
         sb.append("Cliente: ").append(nombreCliente).append("\n");
-        sb.append("Instalación: ").append(nombreInst).append(tipoInst).append("\n");
+        sb.append("Instalacion: ").append(nombreInst).append(tipoInst).append("\n");
         sb.append("Fecha: ").append(fecha).append("\n");
         sb.append("Horario: ").append(horaInicio).append(" - ").append(getHoraFin()).append("\n");
         sb.append("Precio: ").append(calcularPrecio()).append(" euros");
 
-        return sb.toString();
+        return sb.toString(); // Convierte todo el contenido construido a un String estándar
     }
 
+    // --- (FASE 7)MÉTODOS DE GESTIÓN DE FECHAS Y HORAS  ---
+    /**
+     * Devuelve la fecha con formato dd/MM/yyyy.
+     *
+     * @return Cadena con la fecha formateada.
+     */
+    public String getFechaFormateada() {
+        if (fecha != null) {
+            DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy"); // Define la plantilla del formato (día/mes/año)
+            return fecha.format(formatter);// Aplica el formateador al objeto LocalDate
+        }
+        return "";
+    }
+
+    /**
+     * Comprueba si la fecha de la reserva es posterior al día de hoy (fecha
+     * futura).
+     *
+     * @return true si la reserva es futura, false en caso contrario.
+     */
+    public boolean esFechaFutura() {
+        if (fecha != null) {
+            return fecha.isAfter(LocalDate.now()); // isAfter() compara la fecha con el momento actual obtenido con LocalDate.now()
+        }
+        return false;
+    }
+
+    /**
+     * Calcula cuántos días faltan desde la fecha actual hasta el día de la
+     * reserva.
+     *
+     * @return Número de días de diferencia (positivo si es futura, negativo si
+     * ya pasó).
+     */
+    public long getDiasRestantes() {
+        if (fecha != null) {
+            return ChronoUnit.DAYS.between(LocalDate.now(), fecha); // ChronoUnit.DAYS.between() calcula los días entre dos fechas
+        }
+        return 0;
+    }
+
+    /**
+     * Calcula la duración total de la reserva expresada en minutos.
+     *
+     * @return Duración convertida a minutos.
+     */
+    public int getDuracionMinutos() {
+        return duracion * 60; // Convierte las horas a minutos multiplicando por 60
+    }
+
+    /**
+     * Genera y devuelve un objeto LocalDateTime que combina la fecha y la hora
+     * de inicio.
+     *
+     * @return Objeto LocalDateTime correspondiente a la fecha y hora de inicio
+     * de la reserva.
+     */
+    public LocalDateTime getFechaHoraInicio() {
+        if (fecha != null && horaInicio != null) {
+            return LocalDateTime.of(fecha, horaInicio); // LocalDateTime.of() une un LocalDate y un LocalTime en un solo timestamp
+        }
+        return null;
+    }
+
+    /**
+     * Clasifica el día de la reserva indicando si es para "Hoy", "Mañana" u
+     * "Otro día".
+     *
+     * @return Cadena "Hoy", "Mañana" u "Otro día".
+     */
+    public String getMomentoReserva() {
+        if (fecha == null) {
+            return "Sin fecha";
+        }
+        LocalDate hoy = LocalDate.now(); // Obtiene el día actual del sistema
+        if (fecha.isEqual(hoy)) { // isEqual() comprueba si las dos fechas coinciden exactamente
+            return "Hoy";
+        } else if (fecha.isEqual(hoy.plusDays(1))) { // plusDays(1) calcula la fecha correspondiente al día de mañana
+            return "Mañana";
+        } else {
+            return "Otro día";
+        }
+    }
 }
