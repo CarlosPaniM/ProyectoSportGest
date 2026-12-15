@@ -5,7 +5,8 @@ import java.time.LocalTime;
 
 /**
  * REpresenta una reserva realizada sobre la instalación deportiva. Muestra la
- * relación de asociación entre Reserva e Instalacion
+ * Relación de asociación entre Reserva e Instalacion Incorpora sobrecarga de
+ * constructores y manipulación de cadenas con String y StringBuilder.
  *
  * @author CarlosPaniM
  */
@@ -39,6 +40,23 @@ public class Reserva {
         this.fecha = fecha;
         this.horaInicio = horaInicio;
         this.duracion = duracion;
+    }
+
+    // CONSTRUCTOR SOBRECARGADO (FASE 6)
+    /**
+     * Constructor sobrecargado que asigna las 09:00 como hora de inicio por
+     * defecto.
+     *
+     * @param codigo Identificador de la reserva.
+     * @param nombreCliente Nombre del usuario.
+     * @param instalacion Instalación reservada.
+     * @param fecha Día de la reserva.
+     * @param duracion Duración en horas.
+     */
+    public Reserva(String codigo, String nombreCliente, Instalacion instalacion,
+            LocalDate fecha, int duracion) {
+        // Llama al constructor principal de 6 parametros fijando la hora a las 09:00
+        this(codigo, nombreCliente, instalacion, fecha, LocalTime.of(9, 0), duracion);
     }
 
     //  MÉTODOS GETTER Y SETTER
@@ -92,8 +110,9 @@ public class Reserva {
 
     //MÉTODOS DE COMPORTAMIENTO (FASE 5)
     /**
-     * Calcula el precio total abonado por la reserva. Reutiliza el método
-     * calcularPrecio() de la instalación asignada
+     * Devuelve el total en euros (€). Delega en
+     * instalacion.calcularPrecio(duracion). Comprueba (instalacion != null)
+     * para evitar NullPointerException.
      *
      * @return Importe total en euros.
      */
@@ -129,4 +148,54 @@ public class Reserva {
         System.out.println(" Horario: " + horaInicio + " a " + getHoraFin() + " (" + duracion + "hs)");
         System.out.println(" Precio Total: " + calcularPrecio() + " euros");
     }
+
+    //  METODOS DE CADENAS Y STRINGBUILDER (FASE 6)
+    /**
+     * Comprueba si el nombre del cliente contiene el texto indicado (sin
+     * importar mayúsculas/minúsculas).
+     *
+     * @param texto Texto a buscar en el nombre.
+     * @return true si coincide o contiene el texto, false en caso contrario.
+     */
+    public boolean buscarCliente(String texto) {
+        if (nombreCliente != null && texto != null) {
+            return nombreCliente.toLowerCase().contains(texto.toLowerCase());
+        }
+        return false;
+    }
+
+    /**
+     * Devuelve el nombre del cliente transformado en mayúsculas.
+     *
+     * @return Nombre del cliente en mayúsculas.
+     */
+    public String getNombreClienteMayusculas() {
+        if (nombreCliente != null) {
+            return nombreCliente.toUpperCase();
+        }
+        return "";
+    }
+
+    /**
+     * Construye un informe formateado de la reserva utilizando la clase
+     * StringBuilder.
+     *
+     * @return Cadena de texto con el informe completo de la reserva.
+     */
+    public String generarDescripcion() {
+        StringBuilder sb = new StringBuilder();
+
+        String nombreInst = (instalacion != null) ? instalacion.getNombre() : "Sin asignar";
+        String tipoInst = (instalacion != null) ? " (" + instalacion.getTipo() + ")" : "";
+
+        sb.append("RESERVA ").append(codigo).append("\n");
+        sb.append("Cliente: ").append(nombreCliente).append("\n");
+        sb.append("Instalación: ").append(nombreInst).append(tipoInst).append("\n");
+        sb.append("Fecha: ").append(fecha).append("\n");
+        sb.append("Horario: ").append(horaInicio).append(" - ").append(getHoraFin()).append("\n");
+        sb.append("Precio: ").append(calcularPrecio()).append(" euros");
+
+        return sb.toString();
+    }
+
 }
