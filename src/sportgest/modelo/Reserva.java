@@ -276,6 +276,18 @@ public class Reserva {
     }
 
     /**
+     * Devuelve la hora de inicio con el formato HH:mm.
+     *
+     */
+    public String getHoraInicioFormateada() {
+        if (horaInicio != null) {
+            DateTimeFormatter formatter = DateTimeFormatter.ofPattern("HH:mm");
+            return horaInicio.format(formatter);
+        }
+        return "";
+    }
+
+    /**
      * Comprueba si la fecha de la reserva es posterior al día de hoy (fecha
      * futura).
      *
@@ -339,9 +351,9 @@ public class Reserva {
         if (fecha.isEqual(hoy)) { // isEqual() comprueba si las dos fechas coinciden exactamente
             return "Hoy";
         } else if (fecha.isEqual(hoy.plusDays(1))) { // plusDays(1) calcula la fecha correspondiente al día de mañana
-            return "Mañana";
+            return "Maniana";
         } else {
-            return "Otro día";
+            return "Otro dia";
         }
     }
 }
