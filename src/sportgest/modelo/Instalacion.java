@@ -22,7 +22,7 @@ public class Instalacion {
     /**
      * Constructor por defecto para incrementar el contador al crear cada objeto
      */
-    public Instalacion() {
+    private Instalacion() {
         numeroInstalaciones++;
     }
     public Instalacion(String nombre, String tipo, double precioHora) {
@@ -105,8 +105,8 @@ public class Instalacion {
     */
     public void mostrarInformacion() {
         System.out.println("Instalacion: "
-                + nombre + "- Tipo: "
-                + tipo + "Precio/hora: "
+                + nombre + " - Tipo: "
+                + tipo + " Precio/hora: "
                 + precioHora + " Disponible: " + disponible);
     }
 
