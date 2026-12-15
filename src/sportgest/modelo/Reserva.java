@@ -93,7 +93,7 @@ public class Reserva {
     //MÉTODOS DE COMPORTAMIENTO (FASE 5)
     /**
      * Calcula el precio total abonado por la reserva. Reutiliza el método
-     * calcularPrecio() de la instalación asignada.
+     * calcularPrecio() de la instalación asignada
      *
      * @return Importe total en euros.
      */
@@ -124,7 +124,7 @@ public class Reserva {
         //si la reserva tiene una pista asignada, pone su nombre, y si no tiene ninguna, pone 'Sin asignar'.
         System.out.println("Reserva [" + codigo + "]");
         System.out.println(" Cliente: " + nombreCliente);
-        System.out.println(" Instalación: " + nombreInstalacion);
+        System.out.println(" Instalacion: " + nombreInstalacion);
         System.out.println(" Fecha: " + fecha);
         System.out.println(" Horario: " + horaInicio + " a " + getHoraFin() + " (" + duracion + "hs)");
         System.out.println(" Precio Total: " + calcularPrecio() + " euros");
